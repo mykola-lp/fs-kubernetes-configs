@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  # Todo app
+  - todo-app/configmap.yaml
+  - todo-app/deployment.yaml
+  - todo-app/service.yaml
+  - todo-app/ingress.yaml
+  - todo-app/persistentvolumeclaim.yaml
+
+  # Todo backend and PostgreSQL
+  - todo-backend/deployment.yaml
+  - todo-backend/service.yaml
+  - todo-backend/postgres/secret.yaml
+  - todo-backend/postgres/service.yaml
+  - todo-backend/postgres/statefulset.yaml
+
+  # Broadcaster
+  - broadcaster/deployment.yaml
+
+  # Todo CronJob
+  - todo-cronjob/configmap.yaml
+  - todo-cronjob/cronjob.yaml
+
+patches:
+  # Ensure the old Todo App pod terminates before the new one starts (RWO PVC).
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: todo-app-dep
+    patch: |-
+      - op: add
+        path: /spec/strategy
+        value:
+          type: Recreate
