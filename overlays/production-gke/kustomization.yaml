@@ -4,39 +4,39 @@ kind: Kustomization
 namespace: production
 
 resources:
-  - ../../base
-  - ../../base/postgres-backup
+- ../../base
+- ../../base/postgres-backup
 
 images:
-  - name: todo-app
-    newName: 572357/todo-app
-    newTag: "42c29dc4ea20628d66c9b533a410e3ea55d11e91"
-  - name: todo-backend
-    newName: 572357/todo-backend
-    newTag: "42c29dc4ea20628d66c9b533a410e3ea55d11e91"
-  - name: todo-cronjob
-    newName: 572357/todo-cronjob
-    newTag: "42c29dc4ea20628d66c9b533a410e3ea55d11e91"
-  - name: broadcaster
-    newName: 572357/broadcaster
-    newTag: "42c29dc4ea20628d66c9b533a410e3ea55d11e91"
+- name: broadcaster
+  newName: 572357/broadcaster
+  newTag: 903e6f34fa09e75284979e4f5a9cd027302676a0
+- name: todo-app
+  newName: 572357/todo-app
+  newTag: 903e6f34fa09e75284979e4f5a9cd027302676a0
+- name: todo-backend
+  newName: 572357/todo-backend
+  newTag: 903e6f34fa09e75284979e4f5a9cd027302676a0
+- name: todo-cronjob
+  newName: 572357/todo-cronjob
+  newTag: 903e6f34fa09e75284979e4f5a9cd027302676a0
+
 
 patches:
-  - target:
-      version: v1
-      kind: PersistentVolumeClaim
-      name: todo-app-pvc
-    patch: |-
-      - op: replace
-        path: /spec/storageClassName
-        value: standard-rwo
-
-  - target:
-      group: apps
-      version: v1
-      kind: StatefulSet
-      name: todo-postgres-ss
-    patch: |-
-      - op: add
-        path: /spec/volumeClaimTemplates/0/spec/storageClassName
-        value: standard-rwo
+- patch: |-
+    - op: replace
+      path: /spec/storageClassName
+      value: standard-rwo
+  target:
+    kind: PersistentVolumeClaim
+    name: todo-app-pvc
+    version: v1
+- patch: |-
+    - op: add
+      path: /spec/volumeClaimTemplates/0/spec/storageClassName
+      value: standard-rwo
+  target:
+    group: apps
+    kind: StatefulSet
+    name: todo-postgres-ss
+    version: v1
