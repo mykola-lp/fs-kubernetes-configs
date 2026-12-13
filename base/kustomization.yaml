@@ -12,7 +12,6 @@ resources:
   # Todo backend and PostgreSQL
   - todo-backend/deployment.yaml
   - todo-backend/service.yaml
-  - todo-backend/postgres/secret.yaml
   - todo-backend/postgres/service.yaml
   - todo-backend/postgres/statefulset.yaml
 
