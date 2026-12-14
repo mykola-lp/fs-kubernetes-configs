@@ -18,7 +18,7 @@ spec:
       serviceAccountName: dummysite-controller
       containers:
         - name: controller
-          image: 572357/dummysite-controller:bootstrap
+          image: 572357/dummysite-controller:20caf4928726b35c50f817c7e38f8f6b07b859bf
           imagePullPolicy: IfNotPresent
           env:
             - name: NAMESPACE
