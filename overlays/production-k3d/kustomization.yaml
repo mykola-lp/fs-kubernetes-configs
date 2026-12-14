@@ -9,16 +9,16 @@ resources:
 images:
 - name: broadcaster
   newName: 572357/broadcaster
-  newTag: 903e6f34fa09e75284979e4f5a9cd027302676a0
+  newTag: 20caf4928726b35c50f817c7e38f8f6b07b859bf
 - name: todo-app
   newName: 572357/todo-app
-  newTag: 903e6f34fa09e75284979e4f5a9cd027302676a0
+  newTag: 20caf4928726b35c50f817c7e38f8f6b07b859bf
 - name: todo-backend
   newName: 572357/todo-backend
-  newTag: 903e6f34fa09e75284979e4f5a9cd027302676a0
+  newTag: 20caf4928726b35c50f817c7e38f8f6b07b859bf
 - name: todo-cronjob
   newName: 572357/todo-cronjob
-  newTag: 903e6f34fa09e75284979e4f5a9cd027302676a0
+  newTag: 20caf4928726b35c50f817c7e38f8f6b07b859bf
 
 patches:
 - patch: |-
